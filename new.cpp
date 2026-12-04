@@ -30,7 +30,7 @@ public:
     void displayEmployees() {
         cout << "\nEmployee Details:\n";
  
-        for (int i = 0; i <= employees.size(); i++) {
+        for (int i = 0; i < employees.size(); i++) {
             cout << "ID: " << employees[i].id << endl;
             cout << "Name: " << employees[i].name << endl;
             cout << "Salary: " << employees[i].salary << endl;
@@ -39,7 +39,7 @@ public:
  
     void searchEmployee(int id) {
         for (int i = 0; i < employees.size(); i++) {
-            if (employees[i].id = id) {
+            if (employees[i].id == id) {
                 cout << "Employee found!" << endl;
                 cout << "Name: " << employees[i].name << endl;
                 return;
@@ -50,6 +50,11 @@ public:
     }
  
     void calculateAverageSalary() {
+        if (employees.empty()) {
+            cout << "No employees available to calculate average salary." << endl;
+            return;
+        }
+
         double total = 0;
  
         for (int i = 0; i < employees.size(); i++) {
